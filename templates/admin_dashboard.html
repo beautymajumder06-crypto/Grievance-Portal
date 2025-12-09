@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Admin Dashboard</h2>
+
+  <div class="card shadow-sm p-3 mb-5 bg-body rounded">
+    <h4 class="mb-3">All Complaints</h4>
+
+    <table class="table table-bordered table-striped align-middle">
+      <thead class="table-dark text-center">
+        <tr>
+          <th>ID</th>
+          <th>User ID</th>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in complaints %}
+        <tr>
+          <td class="text-center">{{ c.complaint_id }}</td>
+          <td class="text-center">{{ c.user_id }}</td>
+          <td>{{ c.title }}</td>
+          <td class="text-center">
+            {% if c.status == 'Resolved' %}
+              <span class="badge bg-success">Resolved</span>
+            {% elif c.status == 'In Progress' %}
+              <span class="badge bg-warning text-dark">In Progress</span>
+            {% else %}
+              <span class="badge bg-secondary">Pending</span>
+            {% endif %}
+          </td>
+          <td class="text-center">
+            <a href="{{ url_for('view_complaint', c_id=c.complaint_id) }}" class="btn btn-sm btn-primary">View</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" class="text-center text-muted py-3">No complaints found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Complaint Details</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+     <link rel="stylesheet" href="../static/css/home.css">
+</head>
+<body>
+
+  {% extends 'base.html' %}
+
+
+{% block title %} view_complaint {% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+  <h3>Complaint Details</h3>
+  <div class="card p-4 mt-3">
+    <p><strong>Title:</strong> {{ complaint.title }}</p>
+    <p><strong>Category:</strong> {{ complaint.category }}</p>
+    <p><strong>Description:</strong> {{ complaint.description }}</p>
+    <p><strong>Status:</strong> {{ complaint.status }}</p>
+    {% if complaint.admin_reply %}
+      <p><strong>Admin Reply:</strong> {{ complaint.admin_reply }}</p>
+    {% endif %}
+  </div>
+
+  {% if session.role == 'admin' %}
+  <form method="POST" class="mt-4">
+    <div class="mb-3">
+      <label>Admin Reply</label>
+      <textarea name="admin_reply" class="form-control" rows="3">{{ complaint.admin_reply or '' }}</textarea>
+    </div>
+    <div class="mb-3">
+      <label>Status</label>
+      <select name="status" class="form-select">
+        <option {% if complaint.status == 'Pending' %}selected{% endif %}>Pending</option>
+        <option {% if complaint.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+        <option {% if complaint.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+      </select>
+    </div>
+    <button class="btn btn-success">Update</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}
+</body>
+</html>
